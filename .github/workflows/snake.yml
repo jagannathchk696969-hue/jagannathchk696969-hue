@@ -2,7 +2,7 @@ name: Generate contribution snake
 
 on:
   schedule:
- - cron: "0 0 * * 0"
+    - cron: "0 0 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
- - name: Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
- - name: Generate contribution graph snake (SVG + GIF)
+      - name: Generate contribution graph snake (SVG + GIF)
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -29,7 +29,7 @@ jobs:
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
             dist/github-contribution-grid-snake.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
 
- - name: Publish output to output branch
+      - name: Publish output to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
